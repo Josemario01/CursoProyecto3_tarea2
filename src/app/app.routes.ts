@@ -5,6 +5,7 @@ import { ProductosListComponent } from './productos/productos-list/productos-lis
 import { ProductoFormComponent } from './productos/producto-form/producto-form.component';
 import { CategoriasListComponent } from './categorias/categorias-list/categorias-list.component';
 import { CategoriaFormComponent } from './categorias/categoria-form/categoria-form.component';
+import { UsuariosListComponent } from './usuarios/usuarios-list/usuarios-list.component';
 import { authGuard } from './core/guards/auth.guard';
 import { roleGuard } from './core/guards/role.guard';
 
@@ -17,5 +18,6 @@ export const routes: Routes = [
   { path: 'categorias', component: CategoriasListComponent, canActivate: [authGuard] },
   { path: 'categorias/nueva', component: CategoriaFormComponent, canActivate: [roleGuard] },
   { path: 'categorias/editar/:id', component: CategoriaFormComponent, canActivate: [roleGuard] },
+  { path: 'usuarios', component: UsuariosListComponent, canActivate: [roleGuard] },
   { path: '', redirectTo: 'login', pathMatch: 'full' }
 ];
